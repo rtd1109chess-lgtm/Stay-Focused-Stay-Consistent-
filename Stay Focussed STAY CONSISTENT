@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyFocus Pro – XP System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.0.0/src/regular/style.css">
+  <style>
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: #153040;
+      background: linear-gradient(120deg, #b8e1fc 0%, #a1c4fd 100%);
+      transition: background-image 0.7s cubic-bezier(.4,2,.2,1);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #particles-js {
+      position: fixed;
+      z-index: 0;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+    }
+    #bg-btn {
+      position: fixed;
+      right: 22px;
+      top: 90px;
+      background: #00e0ffcc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7em 1.5em;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #00b8d955;
+      z-index: 30;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: background 0.2s, color 0.2s;
+    }
+    #bg-btn:hover { background: #00b8d9cc; color:#fff; }
+    #navbar {
+      background: rgba(255,255,255,0.95);
+      padding: 0.7em 1em 0.7em 1.2em;
+      box-shadow: 0 2px 18px #00b8d933;
+      display: flex;
+      align-items: center;
+      gap: 1em;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    #navbar h1 {
+      font-size: 2.1em;
+      margin: 0 1em 0 0.5em;
+      flex: 1;
+      color: #0096c7;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+    .streak-icon {
+      display: flex;
+      align-items: center;
+      gap: 0.25em;
+      margin-left: 0.5em;
+      font-size: 1.25em;
+      font-weight: 700;
+      color: #ff7300;
+      user-select: none;
+    }
+    .ph-timer { font-size: 1.1em; color: #a259ff;}
+    .navbtn {
+      background: #00b8d9; color: #fff; border: none;
+      border-radius: 7px; padding: 0.5em 1em;
+      cursor: pointer; font-size: 1em; margin-right: 0.1em;
+      font-weight: 500; letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .navbtn.selected, .navbtn:hover {
+      background: #00e0ff;
+      color: #153040;
+    }
+    #habit-nav-btn {
+      background: #a259ff;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.5em 1em;
+      cursor: pointer;
+      font-size: 1em;
+      margin-right: 0.1em;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px #a259ff33;
+    }
+    #habit-nav-btn.selected, #habit-nav-btn:hover {
+      background: #00e0ff;
+      color: #153040;
+    }
+    .main-container {
+      max-width: 1100px;
+      margin: 2.2em auto 0 auto;
+      border-radius: 22px;
+      box-shadow: none;
+      padding: 2em 2.2em 2em 2.2em;
+      position: relative;
+      z-index: 1;
+      background: none;
+    }
+    .sidebyside {
+      display: flex;
+      gap: 2.5em;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .tasks-pane, .timer-pane {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .tasks-pane { max-width: 520px; }
+    .timer-pane { display: flex; flex-direction: column; align-items: center; min-width: 280px; max-width: 350px; }
+    .quote-block {
+      background: linear-gradient(90deg, #e3f0fa 70%, #f9fafb 100%);
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #00cfff22;
+      margin-bottom: 1.5em;
+      padding: 1.2em 1.1em;
+      font-family: 'Fira Mono', mono;
+      font-size: 1.16em;
+      color: #6b21a8;
+      text-align: center;
+      min-height: 2em;
+    }
+    h2 { text-align:center; color:#00b8d9; margin-top:0.2em;}
+    .category-section {
+      margin-bottom: 2em;
+      padding-bottom: 1.5em;
+      border-bottom: 2px solid #a1c4fd33;
+    }
+    .category-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .category-title {
+      font-size: 1.3em;
+      color: #a259ff;
+      text-align: left;
+      margin: 0.7em 0 0.3em 0.2em;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    form.category-form {
+      display: flex; flex-wrap: wrap; gap:0.5em;
+      margin-bottom: 1em;
+      background:none;
+      border-radius:11px;
+      padding:0.2em 0.7em 0.8em 0.7em;
+      box-shadow: none;
+      align-items: flex-start;
+    }
+    input, select {
+      font-family:inherit;
+      font-size:1em;
+      padding:0.6em;
+      border-radius:8px;
+      border:1px solid #00b8d9;
+      margin: 0.08em 0;
+      background: #faffff;
+      color: #153040;
+      flex:1 1 100px;
+      transition: border 0.2s;
+    }
+    input:focus, select:focus { border:2px solid #a259ff;}
+    .task-priority {
+      flex: 0 0 110px;
+      min-width: 80px;
+      font-size: 1em;
+    }
+    button:not(#bg-btn):not(#habit-nav-btn) {
+      font-family:inherit;
+      background: linear-gradient(90deg, #00e0ff, #00b8d9);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6em 2em;
+      font-size: 1em;
+      font-weight:600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px #00b8d933;
+      transition: background 0.2s, color 0.2s;
+    }
+    button:not(#bg-btn):not(#habit-nav-btn):hover { background: linear-gradient(90deg, #00b8d9, #a259ff); color: #fff;}
+    ul { list-style:none; padding:0; }
+    .task-item {
+      display: flex; flex-direction: column; gap: 0.3em;
+      padding: 0.8em 0.7em;
+      margin-bottom: 0.6em;
+      border-radius:14px;
+      background: #e0f7fa;
+      box-shadow: 0 2px 8px #00e0ff22;
+      transition: box-shadow 0.2s;
+      position: relative;
+    }
+    .task-main {
+      display: flex; align-items: center; gap: 0.7em;
+    }
+    .done { text-decoration: line-through; opacity: 0.6;}
+    .meta {
+      font-size: 0.97em;
+      color: #a259ff;
+      background: #f0f5ff;
+      border-radius: 6px;
+      padding: 0.13em 0.6em;
+      margin-left: 0.3em;
+      display:inline-block;
+    }
+    .priority-label {
+      display: inline-block;
+      border-radius: 6px;
+      font-size: 0.99em;
+      padding: 0.15em 0.7em;
+      font-weight: 700;
+      margin-left: 0.2em;
+      color: #fff;
+    }
+    .priority-high { background: #f43f5e; }
+    .priority-medium { background: #f59e42; }
+    .priority-low { background: #10b981; }
+    .task-actions { margin-left:auto; display:flex; gap:0.5em;}
+    .timer-section {
+      background: linear-gradient(120deg, #e6e9f0 0%, #eef1f5 100%);
+      border-radius: 18px;
+      padding: 1em 0.8em 1.2em 0.8em;
+      margin: 0 0 1em 0;
+      box-shadow: 0 2px 16px #00b8d922;
+      display:flex; flex-direction:column; align-items:center;
+      min-width: 240px;
+    }
+    .timer-label { color: #a259ff; font-size:1.08em; font-weight:600;}
+    .timer {
+      margin: 0.6em 0 0.3em 0;
+      text-shadow: 0 2px 2px #00e0ff11;
+      position: relative;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timer-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 180px; height: 180px;
+      pointer-events: none;
+    }
+    .timer-value {
+      font-size: 2.6rem; font-weight: bold; letter-spacing: 2px;
+      color: #00b8d9;
+      z-index: 2;
+      position: relative;
+      text-align: center;
+      width: 100%;
+    }
+    .timer-controls button {
+      margin: 0 0.2em;
+      padding: 0.5em 1.8em;
+      font-size:1.1em;
+    }
+    .timer-status {
+      text-align:center; color:#7c3aed; font-weight:600;
+      margin-top:0.4em;
+    }
+    .timer-select {
+      margin-bottom: 0.7em;
+    }
+    /* XP Bar styles */
+    .xp-bars-container {
+      margin: 1.5em auto 1em auto;
+      max-width: 700px;
+    }
+    .xp-bar-title {
+      font-size: 1em;
+      font-weight: 600;
+      color: #0096c7;
+      margin-bottom: 0.2em;
+    }
+    .xp-bar {
+      background: #e0f7fa;
+      border-radius: 8px;
+      height: 28px;
+      margin-bottom: 1em;
+      box-shadow: 0 1px 8px #0096c733;
+      position: relative;
+      overflow: hidden;
+    }
+    .xp-bar-inner {
+      background: linear-gradient(90deg, #00b8d9, #a259ff 60%);
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.4s;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1em;
+      padding-left: 1.3em;
+      letter-spacing: 1px;
+    }
+    .xp-bar-label {
+      position: absolute;
+      right: 12px;
+      top: 0;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      font-size: 1em;
+      color: #a259ff;
+      font-weight: 600;
+    }
+    @media (max-width: 900px) {
+      .main-container { max-width: 98vw; padding:1.1em;}
+      .sidebyside { flex-direction: column; gap: 1.5em;}
+      .xp-bars-container { max-width: 98vw; }
+    }
+    #habitPage { display:none; }
+    #habitTableContainer { overflow-x: auto; margin-top:1em; }
+    #habitTable {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 800px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 18px;
+      box-shadow: 0 2px 12px #00b8d922;
+      margin-bottom: 1em;
+    }
+    #habitTable th, #habitTable td {
+      border: 1px solid #00b8d9;
+      padding: 0.45em 0.5em;
+      text-align: center;
+      font-size: 1em;
+      min-width: 60px;
+      height: 40px;
+    }
+    #habitTable th { background: #e0f7fa; }
+    #habitTable td input[type="text"] {
+      width: 95%;
+      font-size: 1em;
+      border: 1px solid #a259ff;
+      border-radius: 7px;
+      padding: 0.3em 0.2em;
+      background: #f6f6ff;
+      text-align: left;
+    }
+    #habitTable td input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #00b8d9;
+      cursor: pointer;
+    }
+    #missedQuotePopup {
+      display: none;
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 18px #a259ff55;
+      padding: 2em 2em 1em 2em;
+      z-index: 101;
+      color: #a259ff;
+      font-size: 1.16em;
+      text-align: center;
+      max-width: 95vw;
+      min-width: 280px;
+    }
+    #missedQuotePopup button {
+      background: #a259ff;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.5em 1.3em;
+      font-size: 1em;
+      font-weight: 600;
+      margin-top:1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #missedQuotePopup button:hover { background: #00b8d9; }
+    #popupBackdrop {
+      display: none;
+      position: fixed;
+      left:0;top:0;width:100vw;height:100vh;
+      background:rgba(0,0,0,0.35);
+      z-index:100;
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <button id="bg-btn" title="Change Scenery">Change Background</button>
+  <div id="navbar">
+    <h1>
+      <i class="ph ph-timer"></i> StudyFocus
+      <span class="streak-icon" id="streakIcon" title="Current habit streak">
+        <span style="font-size:1.3em;">🔥</span>
+        <span id="streakCount">0</span>
+      </span>
+    </h1>
+    <button class="navbtn selected" id="nav-home">Home</button>
+    <button class="navbtn" id="nav-daily">Daily</button>
+    <button class="navbtn" id="nav-weekly">Weekly</button>
+    <button class="navbtn" id="nav-monthly">Monthly</button>
+    <button class="navbtn" id="nav-yearly">Yearly</button>
+    <button id="habit-nav-btn">Habit Tracker</button>
+  </div>
+  <!-- Home page -->
+  <div class="main-container" id="home-page">
+    <div class="quote-block" id="quoteBlock">Loading quote...</div>
+    <div class="category-section" id="chess-section">
+      <div class="category-title">Chess</div>
+      <form class="category-form" id="chessForm" autocomplete="off">
+        <input type="text" id="chessText" placeholder="Chess Task (e.g. Tactics 1hr)" required>
+        <select id="chessPriority" class="task-priority">
+          <option value="" selected>Priority</option>
+          <option value="high">High 🔴</option>
+          <option value="medium">Medium 🟠</option>
+          <option value="low">Low 🟢</option>
+        </select>
+        <input type="time" id="chessTimeStart" placeholder="Start Time">
+        <input type="time" id="chessTimeEnd" placeholder="End Time">
+        <button type="submit">Add</button>
+      </form>
+      <ul id="chessList"></ul>
+    </div>
+    <div class="category-section" id="fitness-section">
+      <div class="category-title">Fitness</div>
+      <form class="category-form" id="fitnessForm" autocomplete="off">
+        <input type="text" id="fitnessText" placeholder="Fitness Task (e.g. Run 30min)" required>
+        <select id="fitnessPriority" class="task-priority">
+          <option value="" selected>Priority</option>
+          <option value="high">High 🔴</option>
+          <option value="medium">Medium 🟠</option>
+          <option value="low">Low 🟢</option>
+        </select>
+        <input type="time" id="fitnessTimeStart" placeholder="Start Time">
+        <input type="time" id="fitnessTimeEnd" placeholder="End Time">
+        <button type="submit">Add</button>
+      </form>
+      <ul id="fitnessList"></ul>
+    </div>
+    <div class="category-section" id="study-section">
+      <div class="category-title">Study</div>
+      <form class="category-form" id="studyForm" autocomplete="off">
+        <input type="text" id="studyText" placeholder="Study Task (e.g. Read Ch. 3)" required>
+        <select id="studyPriority" class="task-priority">
+          <option value="" selected>Priority</option>
+          <option value="high">High 🔴</option>
+          <option value="medium">Medium 🟠</option>
+          <option value="low">Low 🟢</option>
+        </select>
+        <input type="time" id="studyTimeStart" placeholder="Start Time">
+        <input type="time" id="studyTimeEnd" placeholder="End Time">
+        <button type="submit">Add</button>
+      </form>
+      <ul id="studyList"></ul>
+    </div>
+  </div>
+  <!-- Daily XP page -->
+  <div class="main-container" id="daily-page" style="display:none;">
+    <h2>Daily XP</h2>
+    <div class="xp-bars-container">
+      <div class="xp-bar-title">Chess XP</div>
+      <div class="xp-bar" id="chessXPBar">
+        <div class="xp-bar-inner" id="chessXPInner"></div>
+        <div class="xp-bar-label" id="chessXPLabel"></div>
+      </div>
+      <div class="xp-bar-title">Fitness XP</div>
+      <div class="xp-bar" id="fitnessXPBar">
+        <div class="xp-bar-inner" id="fitnessXPInner"></div>
+        <div class="xp-bar-label" id="fitnessXPLabel"></div>
+      </div>
+      <div class="xp-bar-title">Study XP</div>
+      <div class="xp-bar" id="studyXPBar">
+        <div class="xp-bar-inner" id="studyXPInner"></div>
+        <div class="xp-bar-label" id="studyXPLabel"></div>
+      </div>
+    </div>
+    <ul id="dailyTaskList"></ul>
+  </div>
+  <!-- Weekly XP page -->
+  <div class="main-container" id="weekly-page" style="display:none;">
+    <h2>Weekly XP</h2>
+    <div class="xp-bars-container">
+      <div class="xp-bar-title">Chess XP</div>
+      <div class="xp-bar" id="chessXPBarWeekly">
+        <div class="xp-bar-inner" id="chessXPInnerWeekly"></div>
+        <div class="xp-bar-label" id="chessXPLabelWeekly"></div>
+      </div>
+      <div class="xp-bar-title">Fitness XP</div>
+      <div class="xp-bar" id="fitnessXPBarWeekly">
+        <div class="xp-bar-inner" id="fitnessXPInnerWeekly"></div>
+        <div class="xp-bar-label" id="fitnessXPLabelWeekly"></div>
+      </div>
+      <div class="xp-bar-title">Study XP</div>
+      <div class="xp-bar" id="studyXPBarWeekly">
+        <div class="xp-bar-inner" id="studyXPInnerWeekly"></div>
+        <div class="xp-bar-label" id="studyXPLabelWeekly"></div>
+      </div>
+    </div>
+    <ul id="weeklyTaskList"></ul>
+  </div>
+  <div id="habitPage" class="main-container" style="display:none;">
+    <h2 style="text-align:center;color:#a259ff;">Habit Tracker</h2>
+    <div id="habitTableContainer"></div>
+  </div>
+  <div id="popupBackdrop"></div>
+  <div id="missedQuotePopup">
+    <div>
+      <b>Habit missed once is a mistake,<br>
+      Habit missed twice is the start of a new habit</b><br>
+      <span style="color:#777;">– James Clear</span>
+    </div>
+    <button id="closeQuotePopup">OK</button>
+  </div>
+  <div class="report" id="monthly-report">
+    <div class="report-block">Monthly report coming soon!</div>
+  </div>
+  <div class="report" id="yearly-report">
+    <div class="report-block">Yearly report coming soon!</div>
+  </div>
+  <!-- Particles.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    // --- PARTICLES BACKGROUND ---
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 55, "density": { "enable": true, "value_area": 700 } },
+        "color": { "value": "#00b8d9" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.3, "random": true },
+        "size": { "value": 4, "random": true },
+        "move": { "enable": true, "speed": 1.2 }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": { "onhover": { "enable": true, "mode": "repulse" } }
+      }
+    });
+
+    // -- BACKGROUND SCENERY CYCLER --
+    const backgrounds = [
+      "https://studyfoc.us/_next/static/media/bg.4c87e6e6.png",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1400&q=80"
+    ];
+    let bgIdx = 0;
+    function setBackground(idx) {
+      document.body.style.backgroundImage = `url('${backgrounds[idx]}')`;
+    }
+    setBackground(bgIdx);
+    document.getElementById("bg-btn").onclick = function() {
+      bgIdx = (bgIdx + 1) % backgrounds.length;
+      setBackground(bgIdx);
+    };
+
+    // --- QUOTE OF THE DAY ---
+    const quotes = [
+      "“Success is the sum of small efforts, repeated.” – R. Collier",
+      "“The secret of getting ahead is getting started.” – M. Twain",
+      "“Focus on being productive, not busy.” – T. Ferriss",
+      "“Every accomplishment starts with the decision to try.” – J. Kennedy",
+      "“Don’t watch the clock; do what it does. Keep going.” – S. Levenson",
+      "“The best way to get something done is to begin.” – Unknown",
+      "“Your future is created by what you do today.” – R. Kiyosaki",
+      "“Small daily improvements are the key to staggering long-term results.” – Unknown"
+    ];
+    function showQuote() {
+      const d = new Date();
+      const idx = d.getDate() % quotes.length;
+      document.getElementById('quoteBlock').textContent = quotes[idx];
+    }
+    showQuote();
+
+    // --- NAVIGATION ---
+    function showPage(page) {
+      document.getElementById('home-page').style.display = page==="home"?"block":"none";
+      document.getElementById('daily-page').style.display = page==="daily"?"block":"none";
+      document.getElementById('weekly-page').style.display = page==="weekly"?"block":"none";
+      document.getElementById('habitPage').style.display = page==="habit"?"block":"none";
+      document.getElementById('monthly-report').style.display = page==="monthly"?"block":"none";
+      document.getElementById('yearly-report').style.display = page==="yearly"?"block":"none";
+      // Navbtn select
+      document.getElementById('nav-home').classList.toggle('selected',page==="home");
+      document.getElementById('nav-daily').classList.toggle('selected',page==="daily");
+      document.getElementById('nav-weekly').classList.toggle('selected',page==="weekly");
+      document.getElementById('nav-monthly').classList.toggle('selected',page==="monthly");
+      document.getElementById('nav-yearly').classList.toggle('selected',page==="yearly");
+      document.getElementById('habit-nav-btn').classList.toggle('selected',page==="habit");
+      if(page==="daily") renderDailyXP();
+      if(page==="weekly") renderWeeklyXP();
+    }
+    document.getElementById('nav-home').onclick = ()=>showPage('home');
+    document.getElementById('nav-daily').onclick = ()=>showPage('daily');
+    document.getElementById('nav-weekly').onclick = ()=>showPage('weekly');
+    document.getElementById('nav-monthly').onclick = ()=>showPage('monthly');
+    document.getElementById('nav-yearly').onclick = ()=>showPage('yearly');
+    document.getElementById('habit-nav-btn').onclick = ()=>{ showPage('habit'); renderHabitTable(); };
+    showPage('home');
+
+    // --- TASKS LOGIC (Home Page Categorized) ---
+    function getCategoryTasks(cat) {
+      let tasks = JSON.parse(localStorage.getItem(`tasks_${cat}_sf3`)||'[]');
+      return tasks;
+    }
+    function saveCategoryTasks(cat, tasks) {
+      localStorage.setItem(`tasks_${cat}_sf3`, JSON.stringify(tasks));
+    }
+    function formatDuration(start, end) {
+      if (!start || !end) return 0;
+      const [sh, sm] = start.split(':').map(Number);
+      const [eh, em] = end.split(':').map(Number);
+      let mins = (eh * 60 + em) - (sh * 60 + sm);
+      if (mins < 0) mins += 24 * 60;
+      return mins;
+    }
+    // Render function
+    function renderCategory(cat) {
+      const ul = document.getElementById(`${cat}List`);
+      const tasks = getCategoryTasks(cat);
+      ul.innerHTML = '';
+      if(tasks.length===0) {
+        ul.innerHTML = `<li style="text-align:center;opacity:0.7;">No ${cat} tasks yet. Add one above!</li>`;
+        return;
+      }
+      tasks.forEach((t,idx)=>{
+        let meta = [];
+        if(t.timeStart && t.timeEnd) {
+          let mins = formatDuration(t.timeStart, t.timeEnd);
+          meta.push(`🕒 ${t.timeStart}-${t.timeEnd} (${mins}mins)`);
+        } else if(t.timeStart) {
+          meta.push('🕒 '+t.timeStart);
+        }
+        let prio = '';
+        if(t.priority) {
+          let color = t.priority=="high" ? "priority-high" : t.priority=="medium" ? "priority-medium" : "priority-low";
+          let txt = t.priority=="high" ? "High" : t.priority=="medium" ? "Medium" : "Low";
+          prio = `<span class="priority-label ${color}">${txt}</span>`;
+        }
+        let li = document.createElement('li');
+        li.className='task-item'+(t.done?' done':'');
+        li.innerHTML = `
+          <div class="task-main">
+            <input type="checkbox" ${t.done?'checked':''} data-idx="${idx}">
+            <span class="${t.done?'done':''}">${t.text}</span>
+            ${prio}
+            ${meta.length?'<span class="meta">'+meta.join(' | ')+'</span>':''}
+            <div class="task-actions">
+              <button data-del="${idx}" title="Delete">🗑</button>
+            </div>
+          </div>
+        `;
+        ul.appendChild(li);
+      });
+    }
+    function renderAllCategories() {
+      renderCategory('chess');
+      renderCategory('fitness');
+      renderCategory('study');
+    }
+    // Add task events
+    document.getElementById('chessForm').onsubmit = function(e) {
+      e.preventDefault();
+      const text = document.getElementById('chessText').value.trim();
+      const priority = document.getElementById('chessPriority').value;
+      const timeStart = document.getElementById('chessTimeStart').value;
+      const timeEnd = document.getElementById('chessTimeEnd').value;
+      if(text) {
+        let tasks = getCategoryTasks('chess');
+        tasks.push({text, priority, timeStart, timeEnd, done:false});
+        saveCategoryTasks('chess', tasks);
+        renderCategory('chess');
+        this.reset();
+      }
+    }
+    document.getElementById('fitnessForm').onsubmit = function(e) {
+      e.preventDefault();
+      const text = document.getElementById('fitnessText').value.trim();
+      const priority = document.getElementById('fitnessPriority').value;
+      const timeStart = document.getElementById('fitnessTimeStart').value;
+      const timeEnd = document.getElementById('fitnessTimeEnd').value;
+      if(text) {
+        let tasks = getCategoryTasks('fitness');
+        tasks.push({text, priority, timeStart, timeEnd, done:false});
+        saveCategoryTasks('fitness', tasks);
+        renderCategory('fitness');
+        this.reset();
+      }
+    }
+    document.getElementById('studyForm').onsubmit = function(e) {
+      e.preventDefault();
+      const text = document.getElementById('studyText').value.trim();
+      const priority = document.getElementById('studyPriority').value;
+      const timeStart = document.getElementById('studyTimeStart').value;
+      const timeEnd = document.getElementById('studyTimeEnd').value;
+      if(text) {
+        let tasks = getCategoryTasks('study');
+        tasks.push({text, priority, timeStart, timeEnd, done:false});
+        saveCategoryTasks('study', tasks);
+        renderCategory('study');
+        this.reset();
+      }
+    }
+    // Checkbox + Delete logic
+    function categoryListClick(cat, e) {
+      // Done
+      if(e.target.type==='checkbox' && typeof e.target.dataset.idx !== "undefined") {
+        let idx = +e.target.getAttribute('data-idx');
+        let tasks = getCategoryTasks(cat);
+        tasks[idx].done = e.target.checked;
+        saveCategoryTasks(cat, tasks);
+        renderCategory(cat);
+      }
+      // Delete
+      if(e.target.dataset.del) {
+        let idx = +e.target.dataset.del;
+        let tasks = getCategoryTasks(cat);
+        tasks.splice(idx,1);
+        saveCategoryTasks(cat, tasks);
+        renderCategory(cat);
+      }
+    }
+    document.getElementById('chessList').onclick = function(e){categoryListClick('chess',e);}
+    document.getElementById('fitnessList').onclick = function(e){categoryListClick('fitness',e);}
+    document.getElementById('studyList').onclick = function(e){categoryListClick('study',e);}
+    renderAllCategories();
+
+    // --- DAILY XP LOGIC ---
+    const DAILY_MAX_XP = 120;
+    function getDailyXPData() {
+      let d = localStorage.getItem('xp_daily_sf3');
+      if (d) return JSON.parse(d);
+      return {chess:0, fitness:0, study:0, lastDate:null};
+    }
+    function saveDailyXPData(data) {
+      localStorage.setItem('xp_daily_sf3', JSON.stringify(data));
+    }
+    function resetDailyXPIfNeeded() {
+      let xp = getDailyXPData();
+      let todayIST = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+      let todayStr = todayIST.toISOString().slice(0,10);
+      if(xp.lastDate !== todayStr) {
+        xp.chess = 0;
+        xp.fitness = 0;
+        xp.study = 0;
+        xp.lastDate = todayStr;
+        saveDailyXPData(xp);
+      }
+    }
+    function addDailyXP(cat, mins) {
+      let xp = getDailyXPData();
+      if(cat==="chess" && mins >= 60) xp.chess += 10;
+      if(cat==="fitness" && mins >= 30) xp.fitness += 5;
+      if(xp.chess > DAILY_MAX_XP) xp.chess = DAILY_MAX_XP;
+      if(xp.fitness > DAILY_MAX_XP) xp.fitness = DAILY_MAX_XP;
+      if(xp.study > DAILY_MAX_XP) xp.study = DAILY_MAX_XP;
+      saveDailyXPData(xp);
+      renderDailyXP();
+    }
+    function renderDailyXP() {
+      resetDailyXPIfNeeded();
+      let xp = getDailyXPData();
+      let chessPerc = Math.round(100*xp.chess/DAILY_MAX_XP);
+      let fitnessPerc = Math.round(100*xp.fitness/DAILY_MAX_XP);
+      let studyPerc = Math.round(100*xp.study/DAILY_MAX_XP);
+      document.getElementById('chessXPInner').style.width = chessPerc + "%";
+      document.getElementById('chessXPInner').textContent = xp.chess + " XP";
+      document.getElementById('chessXPLabel').textContent = xp.chess + "/" + DAILY_MAX_XP;
+      document.getElementById('fitnessXPInner').style.width = fitnessPerc + "%";
+      document.getElementById('fitnessXPInner').textContent = xp.fitness + " XP";
+      document.getElementById('fitnessXPLabel').textContent = xp.fitness + "/" + DAILY_MAX_XP;
+      document.getElementById('studyXPInner').style.width = studyPerc + "%";
+      document.getElementById('studyXPInner').textContent = xp.study + " XP";
+      document.getElementById('studyXPLabel').textContent = xp.study + "/" + DAILY_MAX_XP;
+      // Render list
+      let dailyList = document.getElementById('dailyTaskList');
+      dailyList.innerHTML = '';
+      ["chess","fitness","study"].forEach(cat=>{
+        let tasks = getCategoryTasks(cat);
+        tasks.forEach((t,idx)=>{
+          let li = document.createElement('li');
+          li.className = "task-item" + (t.done?" done":"");
+          let mins = formatDuration(t.timeStart,t.timeEnd);
+          li.innerHTML = `
+            <div class="task-main">
+              <input type="checkbox" ${t.done?'checked':''} data-cat="${cat}" data-idx="${idx}">
+              <span class="${t.done?'done':''}">${t.text}</span>
+              <span class="meta">${t.timeStart&&t.timeEnd?`${t.timeStart}-${t.timeEnd} (${mins}min)`:""}</span>
+            </div>
+          `;
+          dailyList.appendChild(li);
+        });
+      });
+    }
+    document.getElementById('dailyTaskList').onclick = function(e){
+      if(e.target.type==='checkbox') {
+        let cat = e.target.dataset.cat;
+        let idx = +e.target.dataset.idx;
+        let tasks = getCategoryTasks(cat);
+        tasks[idx].done = e.target.checked;
+        saveCategoryTasks(cat, tasks);
+        // XP logic
+        let mins = formatDuration(tasks[idx].timeStart, tasks[idx].timeEnd);
+        if(e.target.checked){
+          if(cat==="chess" && mins>=60) addDailyXP("chess", mins);
+          if(cat==="fitness" && mins>=30) addDailyXP("fitness", mins);
+          if(cat==="study") { // No XP addition specified for study, but you can add logic here.
+            // For now, let's say +5XP for any study task ticked
+            let xp = getDailyXPData();
+            xp.study += 5;
+            if(xp.study > DAILY_MAX_XP) xp.study = DAILY_MAX_XP;
+            saveDailyXPData(xp);
+            renderDailyXP();
+          }
+        }
+        renderDailyXP();
+      }
+    }
+
+    // --- WEEKLY XP LOGIC ---
+    const WEEKLY_MAX_XP = 800;
+    function getWeeklyXPData() {
+      let d = localStorage.getItem('xp_weekly_sf3');
+      if (d) return JSON.parse(d);
+      return {chess:0, fitness:0, study:0, lastWeek:null};
+    }
+    function saveWeeklyXPData(data) {
+      localStorage.setItem('xp_weekly_sf3', JSON.stringify(data));
+    }
+    function resetWeeklyXPIfNeeded() {
+      let xp = getWeeklyXPData();
+      // Find this week's Sunday in IST
+      let nowIST = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+      let dayOfWeek = nowIST.getDay(); // 0 = Sunday
+      let sundayIST = new Date(nowIST.getFullYear(), nowIST.getMonth(), nowIST.getDate() - dayOfWeek);
+      let sundayStr = sundayIST.toISOString().slice(0,10);
+      if(xp.lastWeek !== sundayStr) {
+        xp.chess = 0;
+        xp.fitness = 0;
+        xp.study = 0;
+        xp.lastWeek = sundayStr;
+        saveWeeklyXPData(xp);
+      }
+    }
+    function addWeeklyXP(cat, mins) {
+      let xp = getWeeklyXPData();
+      if(cat==="chess" && mins >= 60) xp.chess += 10;
+      if(cat==="fitness" && mins >= 30) xp.fitness += 5;
+      if(cat==="study") xp.study += 5;
+      if(xp.chess > WEEKLY_MAX_XP) xp.chess = WEEKLY_MAX_XP;
+      if(xp.fitness > WEEKLY_MAX_XP) xp.fitness = WEEKLY_MAX_XP;
+      if(xp.study > WEEKLY_MAX_XP) xp.study = WEEKLY_MAX_XP;
+      saveWeeklyXPData(xp);
+      renderWeeklyXP();
+    }
+    function renderWeeklyXP() {
+      resetWeeklyXPIfNeeded();
+      let xp = getWeeklyXPData();
+      let chessPerc = Math.round(100*xp.chess/WEEKLY_MAX_XP);
+      let fitnessPerc = Math.round(100*xp.fitness/WEEKLY_MAX_XP);
+      let studyPerc = Math.round(100*xp.study/WEEKLY_MAX_XP);
+      document.getElementById('chessXPInnerWeekly').style.width = chessPerc + "%";
+      document.getElementById('chessXPInnerWeekly').textContent = xp.chess + " XP";
+      document.getElementById('chessXPLabelWeekly').textContent = xp.chess + "/" + WEEKLY_MAX_XP;
+      document.getElementById('fitnessXPInnerWeekly').style.width = fitnessPerc + "%";
+      document.getElementById('fitnessXPInnerWeekly').textContent = xp.fitness + " XP";
+      document.getElementById('fitnessXPLabelWeekly').textContent = xp.fitness + "/" + WEEKLY_MAX_XP;
+      document.getElementById('studyXPInnerWeekly').style.width = studyPerc + "%";
+      document.getElementById('studyXPInnerWeekly').textContent = xp.study + " XP";
+      document.getElementById('studyXPLabelWeekly').textContent = xp.study + "/" + WEEKLY_MAX_XP;
+      // Render list
+      let weeklyList = document.getElementById('weeklyTaskList');
+      weeklyList.innerHTML = '';
+      ["chess","fitness","study"].forEach(cat=>{
+        let tasks = getCategoryTasks(cat);
+        tasks.forEach((t,idx)=>{
+          let li = document.createElement('li');
+          li.className = "task-item" + (t.done?" done":"");
+          let mins = formatDuration(t.timeStart,t.timeEnd);
+          li.innerHTML = `
+            <div class="task-main">
+              <input type="checkbox" ${t.done?'checked':''} data-cat="${cat}" data-idx="${idx}">
+              <span class="${t.done?'done':''}">${t.text}</span>
+              <span class="meta">${t.timeStart&&t.timeEnd?`${t.timeStart}-${t.timeEnd} (${mins}min)`:""}</span>
+            </div>
+          `;
+          weeklyList.appendChild(li);
+        });
+      });
+    }
+    document.getElementById('weeklyTaskList').onclick = function(e){
+      if(e.target.type==='checkbox') {
+        let cat = e.target.dataset.cat;
+        let idx = +e.target.dataset.idx;
+        let tasks = getCategoryTasks(cat);
+        tasks[idx].done = e.target.checked;
+        saveCategoryTasks(cat, tasks);
+        // XP logic
+        let mins = formatDuration(tasks[idx].timeStart, tasks[idx].timeEnd);
+        if(e.target.checked){
+          if(cat==="chess" && mins>=60) addWeeklyXP("chess", mins);
+          if(cat==="fitness" && mins>=30) addWeeklyXP("fitness", mins);
+          if(cat==="study") addWeeklyXP("study", mins);
+        }
+        renderWeeklyXP();
+      }
+    }
+
+    // --- HABIT TRACKER LOGIC ---
+    function habitTableDefaultData(){
+      let data = [];
+      for (let i=0; i<10; i++) {
+        data.push({
+          activity: "",
+          days: Array(31).fill(false)
+        });
+      }
+      return data;
+    }
+    function saveHabitTable(data) {
+      localStorage.setItem("habit_table_sf3", JSON.stringify(data));
+    }
+    function loadHabitTable() {
+      let d = localStorage.getItem("habit_table_sf3");
+      if (d) return JSON.parse(d);
+      return habitTableDefaultData();
+    }
+    function renderHabitTable() {
+      const tableData = loadHabitTable();
+      const table = document.createElement("table");
+      table.id = "habitTable";
+      let tr1 = document.createElement("tr");
+      tr1.appendChild(document.createElement("th"));
+      for (let col=1; col<=10; col++) {
+        let th = document.createElement("th");
+        th.textContent = col;
+        tr1.appendChild(th);
+      }
+      table.appendChild(tr1);
+      let tr2 = document.createElement("tr");
+      let th2 = document.createElement("th");
+      th2.textContent = "Activity";
+      tr2.appendChild(th2);
+      for (let col=0; col<10; col++) {
+        let td = document.createElement("td");
+        let input = document.createElement("input");
+        input.type = "text";
+        input.value = tableData[col].activity;
+        input.placeholder = "Habit name";
+        input.dataset.col = col;
+        input.onchange = function() {
+          tableData[+this.dataset.col].activity = this.value;
+          saveHabitTable(tableData);
+        };
+        td.appendChild(input);
+        tr2.appendChild(td);
+      }
+      table.appendChild(tr2);
+      for (let day=1; day<=31; day++) {
+        let tr = document.createElement("tr");
+        let th = document.createElement("th");
+        th.textContent = day;
+        tr.appendChild(th);
+        for (let col=0; col<10; col++) {
+          let td = document.createElement("td");
+          let checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = tableData[col].days[day-1];
+          checkbox.dataset.col = col;
+          checkbox.dataset.day = day-1;
+          checkbox.onchange = function() {
+            tableData[+this.dataset.col].days[+this.dataset.day] = this.checked;
+            saveHabitTable(tableData);
+          };
+          td.appendChild(checkbox);
+          tr.appendChild(td);
+        }
+        table.appendChild(tr);
+      }
+      const container = document.getElementById("habitTableContainer");
+      container.innerHTML = "";
+      container.appendChild(table);
+    }
+
+    // --- STREAK LOGIC ---
+    function getStreakData() {
+      let d = localStorage.getItem("habit_streak_sf3");
+      if (d) return JSON.parse(d);
+      return { streak: 0, lastDate: null, mistake: false };
+    }
+    function saveStreakData(data) {
+      localStorage.setItem("habit_streak_sf3", JSON.stringify(data));
+    }
+    function updateStreakIcon() {
+      const streakData = getStreakData();
+      document.getElementById("streakCount").textContent = streakData.streak;
+    }
+    updateStreakIcon();
+
+    // At 9pm check habits for today
+    function checkHabitsAt9pm() {
+      let now = new Date();
+      let millisTill9pm = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 21, 0, 0, 0) - now;
+      if (millisTill9pm < 0) { // it's already past 9pm, schedule for next day
+        millisTill9pm += 86400000;
+      }
+      setTimeout(function() {
+        handleHabitCheck();
+        checkHabitsAt9pm();
+      }, millisTill9pm);
+    }
+    function handleHabitCheck() {
+      let tableData = loadHabitTable();
+      let today = new Date();
+      let dayIdx = today.getDate()-1;
+      let allChecked = true;
+      for (let i=0; i<10; i++) {
+        if(tableData[i].activity.trim() !== "") {
+          if(!tableData[i].days[dayIdx]) {
+            allChecked = false;
+            break;
+          }
+        }
+      }
+      let streakData = getStreakData();
+      let todayStr = today.toISOString().slice(0,10);
+      if (streakData.lastDate === todayStr) return;
+      if (allChecked) {
+        streakData.streak += 1;
+        streakData.lastDate = todayStr;
+        streakData.mistake = false;
+        saveStreakData(streakData);
+        updateStreakIcon();
+      } else {
+        if (!streakData.mistake) {
+          showMissedQuotePopup();
+          streakData.streak = 0;
+          streakData.lastDate = todayStr;
+          streakData.mistake = true;
+          saveStreakData(streakData);
+          updateStreakIcon();
+        }
+      }
+    }
+    function showMissedQuotePopup() {
+      document.getElementById("popupBackdrop").style.display = "block";
+      document.getElementById("missedQuotePopup").style.display = "block";
+    }
+    document.getElementById("closeQuotePopup").onclick = function() {
+      document.getElementById("missedQuotePopup").style.display = "none";
+      document.getElementById("popupBackdrop").style.display = "none";
+    };
+    window.addEventListener("storage", function(e){
+      if(e.key === "habit_table_sf3") {
+        updateStreakIcon();
+      }
+    });
+    checkHabitsAt9pm();
+
+    // --- RENDER HABIT TRACKER ON PAGE LOAD/NAV ---
+    document.getElementById('habit-nav-btn').onclick = function() {
+      showPage('habit');
+      renderHabitTable();
+    };
+  </script>
+</body>
+</html>
